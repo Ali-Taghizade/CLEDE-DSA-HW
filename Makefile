@@ -11,6 +11,7 @@ SRC := \
 	src/emergencyheap.cpp \
 	src/requeststore.cpp \
 	src/graph.cpp \
+	src/bonuses.cpp \
 	src/dispatcher.cpp \
 	src/parser.cpp \
 	src/main.cpp
