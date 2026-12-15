@@ -8,6 +8,7 @@ struct MinHeapItem{
     int vertexIdx;
 };
 
+// Custom binary min-heap used by Dijkstra's shortest-path algorithm
 class DijkstraMinHeap{
     private:
 
@@ -73,6 +74,7 @@ class DijkstraMinHeap{
     }
 };
 
+// Frees all adjacency-list EdgeNodes for every vertex
 CampusGraph::~CampusGraph(){
     for(int i = 0; i < (int)vertices.size(); i++){
         EdgeNode* curr = vertices[i].head;
@@ -124,6 +126,7 @@ bool CampusGraph::addVertex(const string& id, string& errOut){
     return true;
 }
 
+// Adds an undirected road by inserting two directed EdgeNodes (u->v and v->u)
 bool CampusGraph::addRoad(const string& u, const string& v, int weight, string& errOut){
     if(weight < 0){
         errOut = "Road weight cannot be negative.";
@@ -153,6 +156,7 @@ bool CampusGraph::addRoad(const string& u, const string& v, int weight, string& 
     return true;
 }
 
+// Computes shortest path and cost from 'from' to 'to' using Dijkstra's algorithm
 RouteResult CampusGraph::shortestPath(const string& from, const string& to) const{
     RouteResult result;
     int src = findVertexIndex(from);
@@ -202,6 +206,7 @@ RouteResult CampusGraph::shortestPath(const string& from, const string& to) cons
 
     if(dist[dst] == INF) return result;
 
+    // Reconstruct shortest path backward from dst to src via parent pointers, then reverse
     vector<string> revPath;
     for(int curr = dst; curr != -1; curr = parent[curr]){
         revPath.push_back(vertices[curr].id);

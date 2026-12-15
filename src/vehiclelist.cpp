@@ -1,6 +1,7 @@
 #include <vehiclelist.hpp>
 using namespace std;
 
+// Frees all dynamically allocated vehicle nodes
 VehicleList::~VehicleList(){
     Node* curr = headNode;
     while(curr != nullptr){
@@ -10,6 +11,7 @@ VehicleList::~VehicleList(){
     }
 }
 
+// Linear search for a vehicle node by ID in O(N) time
 VehicleList::Node* VehicleList::findNode(const string& id) const{
     Node* curr = headNode;
     while(curr != nullptr){
@@ -19,6 +21,7 @@ VehicleList::Node* VehicleList::findNode(const string& id) const{
     return nullptr;
 }
 
+// Inserts a new vehicle at the tail; rejects duplicate IDs
 bool VehicleList::insert(const Vehicle& v){
     if(findNode(v.id) != nullptr) return false;
     Node* node = new Node(v);
@@ -59,6 +62,7 @@ bool VehicleList::updateLocation(const string& id, const string& vertex){
     return true;
 }
 
+// Relinks neighbor pointers in O(1) after finding the target node and frees it
 bool VehicleList::remove(const string& id){
     Node* node = findNode(id);
     if(node == nullptr) return false;
@@ -86,6 +90,7 @@ bool VehicleList::isEmpty() const{
     return count == 0;
 }
 
+// Prints every vehicle with its location, capabilities, and current state
 void VehicleList::printAll(ostream& os) const{
     if(headNode == nullptr){
         os << "No vehicles.\n";

@@ -4,6 +4,7 @@
 #include <parser.hpp>
 using namespace std;
 
+// Entry point: runs interactive stdin mode (no args) or reads commands from a file (1 arg)
 int main(int argc, char* argv[]){
     Dispatcher dispatcher;
     CommandParser parser(dispatcher);

@@ -5,6 +5,8 @@
 #include <string>
 #include <types.hpp>
 
+// Central doubly linked list storing all requests in arrival order.
+// Requests are never deleted here; their state transitions in place.
 class RequestStore{
     public:
 
@@ -29,6 +31,7 @@ class RequestStore{
     RequestStore() = default;
     ~RequestStore();
 
+    // Disable copying to prevent double-free of dynamically allocated nodes
     RequestStore(const RequestStore&) = delete;
     RequestStore& operator=(const RequestStore&) = delete;
 

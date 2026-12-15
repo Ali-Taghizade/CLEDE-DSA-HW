@@ -3,6 +3,7 @@
 #include <vector>
 using namespace std;
 
+// Validates IDs: non-empty and restricted to alphanumeric characters, '_', and '-'
 bool Dispatcher::isValidId(const string& id){
     if(id.empty()) return false;
     for(char c : id){
@@ -25,12 +26,14 @@ int Dispatcher::nextEvent(){
     return nextEventNumber++;
 }
 
+// Appends an error event to AuditLog and prints it to output
 void Dispatcher::logAndPrintError(const string& msg, ostream& os){
     int ev = nextEvent();
     auditLog.append(ev, "ERROR: " + msg);
     os << "ERROR: " << msg << "\n";
 }
 
+// Appends a success event to AuditLog and prints it to output
 void Dispatcher::logAndPrintOk(const string& msg, ostream& os){
     int ev = nextEvent();
     auditLog.append(ev, msg);
@@ -92,6 +95,7 @@ void Dispatcher::addPackage(const string& id, const string& destination, ostream
     logAndPrintOk("Added package " + id + " (dest " + destination + ")", os);
 }
 
+// Deletes a package only if no pending or assigned request still references it
 void Dispatcher::deletePackage(const string& id, ostream& os){
     Package* pkg = packages.find(id);
     if(pkg == nullptr){
@@ -218,6 +222,7 @@ void Dispatcher::addEmergencyRequest(const string& reqId, const string& destinat
                   ", urgency " + to_string(urgency) + ")", os);
 }
 
+// Finds the available, capable vehicle with the shortest reachable route (ties broken by vehicle ID)
 bool Dispatcher::findBestVehicle(const Request& req, string& outVehicleId, RouteResult& outRoute) const{
     bool found = false;
     string bestVehicleId;
@@ -251,6 +256,8 @@ bool Dispatcher::findBestVehicle(const Request& req, string& outVehicleId, Route
     return found;
 }
 
+// Dispatches one pending request: checks emergencies by priority first, then routine requests in FIFO order.
+// Unserviceable requests are temporarily skipped and restored without losing their relative order.
 void Dispatcher::dispatch(ostream& os){
     mapLocked = true;
 
@@ -308,6 +315,7 @@ void Dispatcher::dispatch(ostream& os){
     logAndPrintOk(msg, os);
 }
 
+// Completes an assigned request, frees the vehicle at the destination, and decrements package ref-count
 void Dispatcher::completeRequest(const string& reqId, ostream& os){
     Request* req = requests.find(reqId);
     if(req == nullptr){
@@ -333,6 +341,7 @@ void Dispatcher::completeRequest(const string& reqId, ostream& os){
                   " is now available at " + req->destination, os);
 }
 
+// Cancels a pending request, removes it from its queue/heap, and updates its state
 void Dispatcher::cancelRequest(const string& reqId, ostream& os){
     Request* req = requests.find(reqId);
     if(req == nullptr){

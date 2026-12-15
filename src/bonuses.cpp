@@ -1,6 +1,7 @@
 #include <bonuses.hpp>
 using namespace std;
 
+// Tie-breaking comparator for B-4: earliest finish time, then start, then ID
 static bool windowBefore(const ServiceWindow& a, const ServiceWindow& b){
     if(a.end != b.end) return a.end < b.end;
     if(a.start != b.start) return a.start < b.start;
@@ -24,6 +25,7 @@ static void mergeWindows(vector<ServiceWindow>& arr, vector<ServiceWindow>& buf,
     }
 }
 
+// Custom merge sort for service windows in O(N log N) without std::sort
 static void mergeSortWindows(vector<ServiceWindow>& arr, vector<ServiceWindow>& buf, int left, int right){
     if(left >= right) return;
     int mid = left + (right - left) / 2;
@@ -32,6 +34,7 @@ static void mergeSortWindows(vector<ServiceWindow>& arr, vector<ServiceWindow>& 
     mergeWindows(arr, buf, left, mid, right);
 }
 
+// B-3: 0/1 Knapsack bottom-up DP (dp[i][cap] = max value using first i items within cap)
 LoadPlanResult solvePackageLoading(int capacity, const vector<LoadItem>& items){
     LoadPlanResult result;
     int n = (int)items.size();
@@ -53,6 +56,7 @@ LoadPlanResult solvePackageLoading(int capacity, const vector<LoadItem>& items){
 
     result.maxValue = dp[n][capacity];
 
+    // Backtrack through the DP table to recover the selected item IDs in original order
     vector<string> revSelected;
     int rem = capacity;
     for(int i = n; i >= 1; i--){
@@ -73,6 +77,7 @@ LoadPlanResult solvePackageLoading(int capacity, const vector<LoadItem>& items){
     return result;
 }
 
+// B-4: Greedy interval scheduling; touching endpoints (start >= lastEnd) are non-overlapping
 vector<ServiceWindow> solveServiceWindows(const vector<ServiceWindow>& windows){
     vector<ServiceWindow> sorted = windows;
     int n = (int)sorted.size();

@@ -2,6 +2,7 @@
 #include <sstream>
 using namespace std;
 
+// Splits a command line into whitespace-separated tokens
 vector<string> CommandParser::tokenize(const string& line){
     vector<string> tokens;
     istringstream iss(line);
@@ -10,6 +11,7 @@ vector<string> CommandParser::tokenize(const string& line){
     return tokens;
 }
 
+// Strictly parses a full token as an integer (rejects trailing characters)
 bool CommandParser::parseInt(const string& token, int& outVal){
     if(token.empty()) return false;
     istringstream iss(token);
@@ -20,6 +22,7 @@ bool CommandParser::parseInt(const string& token, int& outVal){
     return true;
 }
 
+// Parses boolean capability flags accepting 0/1, false/true, or no/yes
 bool CommandParser::parseBoolFlag(const string& token, bool& outVal){
     if(token == "1" || token == "true" || token == "yes"){
         outVal = true;
@@ -37,6 +40,7 @@ void CommandParser::run(istream& in, ostream& out){
     while(getline(in, line)) processLine(line, out);
 }
 
+// Dispatches a single parsed command line; ignores empty lines and '#' comments
 void CommandParser::processLine(const string& line, ostream& out){
     vector<string> tokens = tokenize(line);
     if(tokens.empty() || tokens[0][0] == '#') return;

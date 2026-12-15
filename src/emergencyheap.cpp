@@ -2,11 +2,13 @@
 #include <utility>
 using namespace std;
 
+// Comparator: higher urgency wins; ties break by earlier arrivalSeq (FIFO among equal urgency)
 bool EmergencyHeap::higherPriority(const EmergencyEntry& a, const EmergencyEntry& b){
     if(a.urgency != b.urgency) return a.urgency > b.urgency;
     return a.arrivalSeq < b.arrivalSeq;
 }
 
+// Restores max-heap property upward after insertion
 void EmergencyHeap::siftUp(int idx){
     while(idx > 0){
         int parent = (idx - 1) / 2;
@@ -18,6 +20,7 @@ void EmergencyHeap::siftUp(int idx){
     }
 }
 
+// Restores max-heap property downward after root removal
 void EmergencyHeap::siftDown(int idx){
     int n = (int)heap.size();
     while(true){
@@ -45,6 +48,7 @@ void EmergencyHeap::push(const EmergencyEntry& entry){
     siftUp((int)heap.size() - 1);
 }
 
+// Extracts the highest-priority emergency entry in O(log N)
 bool EmergencyHeap::pop(EmergencyEntry& outEntry){
     if(heap.empty()) return false;
     outEntry = heap[0];
@@ -65,6 +69,7 @@ bool EmergencyHeap::top(EmergencyEntry& outEntry) const{
     return true;
 }
 
+// Removes a cancelled emergency by swapping with the last element and re-heapifying
 bool EmergencyHeap::removeById(const string& requestId){
     int n = (int)heap.size();
     int foundIdx = -1;

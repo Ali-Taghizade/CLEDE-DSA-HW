@@ -7,6 +7,7 @@
 #include <vector>
 #include <dispatcher.hpp>
 
+// Line-oriented command parser that validates syntax and delegates actions to Dispatcher
 class CommandParser{
     private:
 
@@ -20,7 +21,9 @@ class CommandParser{
 
     CommandParser(Dispatcher& dispatcher) : dispatcher(dispatcher){}
 
+    // Reads and processes commands from an input stream until EOF
     void run(std::istream& in, std::ostream& out);
+    // Parses and executes a single command line (ignores blanks and '#' comments)
     void processLine(const std::string& line, std::ostream& out);
 };
 

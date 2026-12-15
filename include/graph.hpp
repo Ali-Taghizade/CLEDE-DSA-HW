@@ -5,9 +5,11 @@
 #include <vector>
 #include <types.hpp>
 
+// Static undirected weighted campus graph using custom adjacency linked lists and Dijkstra's algorithm
 class CampusGraph{
     private:
 
+    // Adjacency list edge node representing an undirected road segment
     struct EdgeNode{
         int to;
         int weight;
@@ -30,6 +32,7 @@ class CampusGraph{
     CampusGraph() = default;
     ~CampusGraph();
 
+    // Disable copying to prevent double-free of adjacency list EdgeNodes
     CampusGraph(const CampusGraph&) = delete;
     CampusGraph& operator=(const CampusGraph&) = delete;
 
@@ -40,6 +43,7 @@ class CampusGraph{
     int findVertexIndex(const std::string& id) const;
     int vertexCount() const;
 
+    // Computes shortest path and total travel cost from 'from' to 'to' using Dijkstra
     RouteResult shortestPath(const std::string& from, const std::string& to) const;
 };
 

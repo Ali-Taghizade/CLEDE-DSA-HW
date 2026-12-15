@@ -1,6 +1,7 @@
 #include <requeststore.hpp>
 using namespace std;
 
+// Frees all stored request nodes on destruction
 RequestStore::~RequestStore(){
     Node* curr = headNode;
     while(curr != nullptr){
@@ -10,6 +11,7 @@ RequestStore::~RequestStore(){
     }
 }
 
+// Linear search for a request node by ID in O(N) time
 RequestStore::Node* RequestStore::findNode(const string& id) const{
     Node* curr = headNode;
     while(curr != nullptr){
@@ -19,6 +21,7 @@ RequestStore::Node* RequestStore::findNode(const string& id) const{
     return nullptr;
 }
 
+// Appends a new request at the tail to preserve arrival order; rejects duplicates
 bool RequestStore::insert(const Request& req){
     if(findNode(req.id) != nullptr) return false;
     Node* node = new Node(req);
@@ -52,6 +55,7 @@ bool RequestStore::isEmpty() const{
     return count == 0;
 }
 
+// Prints all requests in arrival order from head to tail
 void RequestStore::printAll(ostream& os) const{
     if(headNode == nullptr){
         os << "No requests.\n";

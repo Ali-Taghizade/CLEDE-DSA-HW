@@ -11,6 +11,7 @@
 #include <vehiclelist.hpp>
 #include <graph.hpp>
 
+// Central coordinator connecting the campus graph, entity stores, queues, and audit log
 class Dispatcher{
     private:
 
@@ -24,6 +25,7 @@ class Dispatcher{
 
     int nextEventNumber = 1;
     int nextArrivalSeq = 1;
+    // Locks map topology edits (ADD_VERTEX/ADD_ROAD) once requests or dispatches begin
     bool mapLocked = false;
 
     static bool isValidId(const std::string& id);
@@ -33,6 +35,7 @@ class Dispatcher{
     void logAndPrintError(const std::string& msg, std::ostream& os);
     void logAndPrintOk(const std::string& msg, std::ostream& os);
 
+    // Selects the eligible available vehicle with minimum shortest-path cost (tie-break: vehicle ID)
     bool findBestVehicle(const Request& req, std::string& outVehicleId, RouteResult& outRoute) const;
 
     public:

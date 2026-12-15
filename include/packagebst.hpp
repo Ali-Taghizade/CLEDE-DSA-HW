@@ -5,6 +5,7 @@
 #include <string>
 #include <types.hpp>
 
+// Binary Search Tree (keyed by package ID) for storing and querying campus packages
 class PackageBST{
     private:
 
@@ -29,6 +30,7 @@ class PackageBST{
     PackageBST() = default;
     ~PackageBST();
 
+    // Disable copying to prevent double-free of tree nodes
     PackageBST(const PackageBST&) = delete;
     PackageBST& operator=(const PackageBST&) = delete;
 

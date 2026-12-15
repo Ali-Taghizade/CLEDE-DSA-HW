@@ -5,6 +5,7 @@ PackageBST::~PackageBST(){
     destroy(root);
 }
 
+// Post-order recursive cleanup to free all BST nodes
 void PackageBST::destroy(Node* node){
     if(node == nullptr) return;
     destroy(node->left);
@@ -12,6 +13,7 @@ void PackageBST::destroy(Node* node){
     delete node;
 }
 
+// Iteratively inserts a package by ID; returns false if the ID already exists
 bool PackageBST::insert(const Package& pkg){
     if(root == nullptr){
         root = new Node(pkg);
@@ -54,6 +56,7 @@ const Package* PackageBST::find(const string& id) const{
     return nullptr;
 }
 
+// Returns the leftmost (minimum ID) node in a subtree, used as in-order successor
 PackageBST::Node* PackageBST::findMin(Node* node) const{
     while(node != nullptr && node->left != nullptr){
         node = node->left;
@@ -61,6 +64,7 @@ PackageBST::Node* PackageBST::findMin(Node* node) const{
     return node;
 }
 
+// Recursively deletes a node by ID, handling 0, 1, and 2-child (in-order successor) cases
 PackageBST::Node* PackageBST::removeNode(Node* node, const string& id, bool& removed){
     if(node == nullptr) return nullptr;
 
@@ -109,6 +113,7 @@ bool PackageBST::isEmpty() const{
     return count == 0;
 }
 
+// In-order traversal prints packages in sorted ascending ID order
 void PackageBST::printInOrder(const Node* node, ostream& os) const{
     if(node == nullptr) return;
     printInOrder(node->left, os);
