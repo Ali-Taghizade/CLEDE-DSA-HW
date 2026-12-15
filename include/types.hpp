@@ -4,19 +4,19 @@
 #include <string>
 #include <vector>
 
-// Current availability state of a campus vehicle (type-safe enum class)
+// Availability state of a vehicle; enum class prevents accidental int conversion
 enum class VehicleState{
     Available,
     Busy
 };
 
-// Category of a delivery/service request
+// Category of a service request
 enum class RequestType{
     Routine,
     Emergency
 };
 
-// Lifecycle state of a request from submission to completion or cancellation
+// Lifecycle state of a request from creation to finish or cancellation
 enum class RequestState{
     Pending,
     Assigned,
@@ -24,14 +24,14 @@ enum class RequestState{
     Cancelled
 };
 
-// Package stored in PackageBST; activeRefCount blocks deletion while referenced by active requests
+// Package record stored in the BST; activeRefCount blocks deletion while used by an active request
 struct Package{
     std::string id;
     std::string destination;
     int activeRefCount = 0;
 };
 
-// Campus service vehicle stored in VehicleList
+// Vehicle record stored in the vehicle roster list
 struct Vehicle{
     std::string id;
     std::string currentVertex;
@@ -41,7 +41,7 @@ struct Vehicle{
     std::string assignedRequestId;
 };
 
-// Delivery or emergency request stored in RequestStore
+// Request record stored in the central request store
 struct Request{
     std::string id;
     RequestType type = RequestType::Routine;
@@ -53,20 +53,20 @@ struct Request{
     std::string assignedVehicleId;
 };
 
-// Shortest-path query output returned by CampusGraph::shortestPath
+// Shortest-path query result returned by the campus graph
 struct RouteResult{
     bool reachable = false;
     int totalCost = 0;
     std::vector<std::string> path;
 };
 
-// Single chronological event entry stored in AuditLog
+// Single event record stored in the audit log
 struct LogEntry{
     int eventNumber = 0;
     std::string description;
 };
 
-// Inline string-conversion helpers for enum values (header-only to avoid ODR violations)
+// Inline helpers to format enum values as readable strings
 inline std::string toString(VehicleState s){
     return (s == VehicleState::Available) ? "available" : "busy";
 }

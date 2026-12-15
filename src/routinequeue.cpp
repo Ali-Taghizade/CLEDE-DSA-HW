@@ -1,7 +1,7 @@
 #include <routinequeue.hpp>
 using namespace std;
 
-// Frees any remaining queued request ID nodes
+// Free any nodes still left in the queue
 RoutineQueue::~RoutineQueue(){
     Node* curr = headNode;
     while(curr != nullptr){
@@ -11,7 +11,7 @@ RoutineQueue::~RoutineQueue(){
     }
 }
 
-// Adds a requestId to the back (tail) of the FIFO queue in O(1)
+// Push a new request ID to the tail of the queue
 void RoutineQueue::enqueue(const string& requestId){
     Node* node = new Node(requestId);
     if(tailNode == nullptr){
@@ -25,12 +25,13 @@ void RoutineQueue::enqueue(const string& requestId){
     count++;
 }
 
-// Removes and returns the front (head) requestId in O(1); returns false if empty
+// Remove the head node and copy its request ID into outRequestId
 bool RoutineQueue::dequeue(string& outRequestId){
     if(headNode == nullptr) return false;
     Node* node = headNode;
     outRequestId = node->requestId;
     headNode = node->next;
+    // Clear tailNode as well if the last element was just removed
     if(headNode != nullptr) headNode->prev = nullptr;
     else tailNode = nullptr;
     delete node;
@@ -38,14 +39,14 @@ bool RoutineQueue::dequeue(string& outRequestId){
     return true;
 }
 
-// Peeks at the front requestId without removing it
+// Read the front request ID without modifying the queue
 bool RoutineQueue::front(string& outRequestId) const{
     if(headNode == nullptr) return false;
     outRequestId = headNode->requestId;
     return true;
 }
 
-// Removes a cancelled request from anywhere in the queue by relinking prev/next
+// Remove a cancelled or dispatched request from any position in the list
 bool RoutineQueue::removeById(const string& requestId){
     Node* curr = headNode;
     while(curr != nullptr){

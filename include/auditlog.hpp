@@ -5,10 +5,11 @@
 #include <string>
 #include <types.hpp>
 
-// Append-only chronological audit log implemented as a custom doubly linked list
+// Append-only chronological log backed by a doubly linked list
 class AuditLog{
     public:
 
+    // List node holding one log entry and links to neighbors
     struct Node{
         LogEntry data;
         Node* prev = nullptr;
@@ -26,16 +27,18 @@ class AuditLog{
     public:
 
     AuditLog() = default;
+    // Frees all allocated nodes when the log is destroyed
     ~AuditLog();
 
-    // Disable copying to prevent shallow-copied pointers and double-free errors
+    // Prevent copying so two objects never share and double-free the same pointers
     AuditLog(const AuditLog&) = delete;
     AuditLog& operator=(const AuditLog&) = delete;
 
-    // Appends a new event to the tail in O(1) time
+    // Adds a new event to the tail without modifying earlier entries
     void append(int eventNumber, const std::string& description);
     int size() const;
     bool isEmpty() const;
+    // Prints all entries from head to tail in chronological order
     void print(std::ostream& os) const;
 };
 
