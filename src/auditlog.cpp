@@ -3,11 +3,11 @@ using namespace std;
 
 // The destructor walks from head to tail and frees every node
 AuditLog::~AuditLog(){
-    Node* curr = head;           // We start at the first node
-    while(curr != nullptr){      // The loop runs until we pass the end of the list
-        Node* next = curr->next; // We save the next address before deleting curr
+    Node* curr = head;           // It starts at the first node
+    while(curr != nullptr){      // The loop runs until curr passes the end of the list
+        Node* next = curr->next; // This saves the next address before deleting curr
         delete curr;             // This frees the current node from heap memory
-        curr = next;             // We move forward to the saved next node
+        curr = next;             // It moves forward to the saved next node
     }
 }
 
@@ -42,7 +42,7 @@ void AuditLog::print(ostream& os) const{
         os << "Audit log is empty.\n"; // This handles the empty log case
         return;
     }
-    const Node* curr = head; // We start reading from the oldest entry
+    const Node* curr = head; // It starts reading from the oldest entry
     while(curr != nullptr){
         os << "[Event " << curr->data.eventNumber << "] " << curr->data.description << "\n";
         curr = curr->next; // This advances to the next entry

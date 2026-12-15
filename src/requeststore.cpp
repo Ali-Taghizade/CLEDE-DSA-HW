@@ -3,11 +3,11 @@ using namespace std;
 
 // The destructor frees all stored request nodes from head to tail
 RequestStore::~RequestStore(){
-    Node* curr = headNode;       // We start from the earliest request
+    Node* curr = headNode;       // It starts from the earliest request
     while(curr != nullptr){
-        Node* next = curr->next; // We save the next pointer before deleting curr
+        Node* next = curr->next; // This saves the next pointer before deleting curr
         delete curr;             // This frees the current node
-        curr = next;             // We advance to the next node
+        curr = next;             // It advances to the next node
     }
 }
 
@@ -15,10 +15,10 @@ RequestStore::~RequestStore(){
 RequestStore::Node* RequestStore::findNode(const string& id) const{
     Node* curr = headNode;
     while(curr != nullptr){
-        if(curr->data.id == id) return curr; // We return the node when the ID matches
-        curr = curr->next;                   // Otherwise we move to the next request
+        if(curr->data.id == id) return curr; // It returns the node when the ID matches
+        curr = curr->next;                   // Otherwise it moves to the next request
     }
-    return nullptr; // We return nullptr if no request matched
+    return nullptr; // It returns nullptr if no request matched
 }
 
 // This appends a new request at the tail to keep arrival order and rejects duplicates
@@ -77,6 +77,6 @@ void RequestStore::printAll(ostream& os) const{
         os << " | state=" << toString(r.state);
         if(!r.assignedVehicleId.empty()) os << " | vehicle=" << r.assignedVehicleId;
         os << "\n";
-        curr = curr->next; // We move to the next request
+        curr = curr->next; // It moves to the next request
     }
 }

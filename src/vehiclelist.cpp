@@ -3,11 +3,11 @@ using namespace std;
 
 // The destructor frees every vehicle node from head to tail
 VehicleList::~VehicleList(){
-    Node* curr = headNode;       // We start at the first vehicle node
+    Node* curr = headNode;       // It starts at the first vehicle node
     while(curr != nullptr){
-        Node* next = curr->next; // We save the next pointer before deleting curr
+        Node* next = curr->next; // This saves the next pointer before deleting curr
         delete curr;             // This frees the current node
-        curr = next;             // We advance to the next node
+        curr = next;             // It advances to the next node
     }
 }
 
@@ -15,10 +15,10 @@ VehicleList::~VehicleList(){
 VehicleList::Node* VehicleList::findNode(const string& id) const{
     Node* curr = headNode;
     while(curr != nullptr){
-        if(curr->data.id == id) return curr; // We return the node as soon as the ID matches
-        curr = curr->next;                   // Otherwise we move to the next vehicle
+        if(curr->data.id == id) return curr; // It returns the node as soon as the ID matches
+        curr = curr->next;                   // Otherwise it moves to the next vehicle
     }
-    return nullptr; // We return nullptr if no vehicle matched
+    return nullptr; // It returns nullptr if no vehicle matched
 }
 
 // This inserts a new vehicle at the tail and returns false if the ID already exists
@@ -71,11 +71,11 @@ bool VehicleList::remove(const string& id){
     Node* node = findNode(id);
     if(node == nullptr) return false; // The vehicle was not found
 
-    // We connect the left neighbor to the right neighbor, or update headNode if removing the first node
+    // This connects the left neighbor to the right neighbor, or updates headNode if removing the first node
     if(node->prev != nullptr) node->prev->next = node->next;
     else headNode = node->next;
 
-    // We connect the right neighbor back to the left neighbor, or update tailNode if removing the last node
+    // This connects the right neighbor back to the left neighbor, or updates tailNode if removing the last node
     if(node->next != nullptr) node->next->prev = node->prev;
     else tailNode = node->prev;
 
@@ -117,6 +117,6 @@ void VehicleList::printAll(ostream& os) const{
             os << " | assigned=" << v.assignedRequestId;
         }
         os << "\n";
-        curr = curr->next; // We move to the next vehicle
+        curr = curr->next; // It moves to the next vehicle
     }
 }
