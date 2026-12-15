@@ -1,83 +1,83 @@
 #include <routinequeue.hpp>
 using namespace std;
 
-// Destructor frees any remaining nodes in the queue
+// The destructor frees any remaining nodes in the queue
 RoutineQueue::~RoutineQueue(){
-    Node* curr = headNode;       // Start from the front of the queue
+    Node* curr = headNode;       // We start from the front of the queue
     while(curr != nullptr){
-        Node* next = curr->next; // Save next pointer before deleting curr
-        delete curr;             // Free current node
-        curr = next;             // Move to next node
+        Node* next = curr->next; // We save the next pointer before deleting curr
+        delete curr;             // This frees the current node
+        curr = next;             // We move to the next node
     }
 }
 
-// Append a request ID to the tail of the FIFO queue
+// This appends a request ID to the tail of the FIFO queue
 void RoutineQueue::enqueue(const string& requestId){
-    Node* node = new Node(requestId); // Allocate new queue node
+    Node* node = new Node(requestId); // This allocates a new queue node
     if(tailNode == nullptr){
-        headNode = tailNode = node; // Empty queue case: new node is both front and back
+        headNode = tailNode = node; // When the queue is empty, the new node is both front and back
     }
     else{
-        tailNode->next = node; // Link old tail forward to new node
-        node->prev = tailNode; // Link new node backward to old tail
-        tailNode = node;       // Update tailNode to the new node
+        tailNode->next = node; // The old tail points forward to the new node
+        node->prev = tailNode; // The new node points backward to the old tail
+        tailNode = node;       // The tailNode pointer moves to the new node
     }
     count++;
 }
 
-// Remove the front node and return its request ID via outRequestId
+// This removes the front node and copies its request ID into outRequestId
 bool RoutineQueue::dequeue(string& outRequestId){
-    if(headNode == nullptr) return false; // Queue is empty
-    Node* node = headNode;                // Hold the front node to delete it
-    outRequestId = node->requestId;       // Copy its request ID out
-    headNode = node->next;                // Advance headNode to the second node
-    if(headNode != nullptr) headNode->prev = nullptr; // Clear dangling prev pointer on new head
-    else tailNode = nullptr;              // If queue became empty, reset tailNode too
-    delete node;                          // Free the removed front node
+    if(headNode == nullptr) return false; // The queue is empty
+    Node* node = headNode;                // We hold the front node so we can delete it
+    outRequestId = node->requestId;       // We copy its request ID into the output parameter
+    headNode = node->next;                // We advance headNode to the second node
+    if(headNode != nullptr) headNode->prev = nullptr; // The new head no longer has a previous node
+    else tailNode = nullptr;              // If the queue became empty, we reset tailNode as well
+    delete node;                          // This frees the removed front node
     count--;
     return true;
 }
 
-// Copy the front request ID without removing the node
+// This copies the front request ID without removing the node
 bool RoutineQueue::front(string& outRequestId) const{
-    if(headNode == nullptr) return false; // Queue is empty
+    if(headNode == nullptr) return false; // The queue is empty
     outRequestId = headNode->requestId;
     return true;
 }
 
-// Remove a specific request ID from any position in the queue
+// This removes a specific request ID from any position in the queue
 bool RoutineQueue::removeById(const string& requestId){
     Node* curr = headNode;
     while(curr != nullptr){
         if(curr->requestId == requestId){
-            // Relink left neighbor or update headNode if removing the front
+            // We relink the left neighbor, or update headNode if removing the front
             if(curr->prev != nullptr) curr->prev->next = curr->next;
             else headNode = curr->next;
 
-            // Relink right neighbor or update tailNode if removing the back
+            // We relink the right neighbor, or update tailNode if removing the back
             if(curr->next != nullptr) curr->next->prev = curr->prev;
             else tailNode = curr->prev;
 
-            delete curr; // Free the removed node
+            delete curr; // This frees the removed node
             count--;
             return true;
         }
-        curr = curr->next; // Keep searching
+        curr = curr->next; // We keep searching forward
     }
-    return false; // ID was not in the queue
+    return false; // The ID was not in the queue
 }
 
-// Return headNode so the dispatcher can scan past unserviceable requests
+// This returns headNode so the dispatcher can scan past unserviceable requests
 RoutineQueue::Node* RoutineQueue::head() const{
     return headNode;
 }
 
-// Return number of queued requests
+// This returns the number of queued requests
 int RoutineQueue::size() const{
     return count;
 }
 
-// Return true when the queue has no elements
+// This returns true when the queue has no elements
 bool RoutineQueue::isEmpty() const{
     return count == 0;
 }

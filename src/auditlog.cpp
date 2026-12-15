@@ -1,50 +1,50 @@
 #include <auditlog.hpp>
 using namespace std;
 
-// Destructor walks from head to tail and frees every node
+// The destructor walks from head to tail and frees every node
 AuditLog::~AuditLog(){
-    Node* curr = head;           // Start at the first node
-    while(curr != nullptr){      // Loop until we pass the end of the list
-        Node* next = curr->next; // Save the next address before deleting curr
-        delete curr;             // Free the current node from heap memory
-        curr = next;             // Move forward to the saved next node
+    Node* curr = head;           // We start at the first node
+    while(curr != nullptr){      // The loop runs until we pass the end of the list
+        Node* next = curr->next; // We save the next address before deleting curr
+        delete curr;             // This frees the current node from heap memory
+        curr = next;             // We move forward to the saved next node
     }
 }
 
-// Append a new log entry to the tail in constant time
+// This method appends a new log entry to the tail in constant time
 void AuditLog::append(int eventNumber, const string& description){
-    LogEntry entry{eventNumber, description}; // Build the LogEntry payload
-    Node* node = new Node(entry);             // Allocate a new node on the heap
+    LogEntry entry{eventNumber, description}; // This builds the LogEntry payload
+    Node* node = new Node(entry);             // This allocates a new node on the heap
     if(tail == nullptr){
-        head = tail = node; // Empty list case: new node is both head and tail
+        head = tail = node; // When the list is empty, the new node becomes both head and tail
     }
     else{
-        tail->next = node; // Point current tail forward to the new node
-        node->prev = tail; // Point new node backward to the current tail
-        tail = node;       // Update tail to be the new node
+        tail->next = node; // The current tail points forward to the new node
+        node->prev = tail; // The new node points backward to the current tail
+        tail = node;       // The tail pointer moves to the new node
     }
-    count++; // Increment total logged event count
+    count++; // This increments the total logged event count
 }
 
-// Return total number of log entries
+// This returns the total number of log entries
 int AuditLog::size() const{
     return count;
 }
 
-// Return true when the log has no entries
+// This returns true when the log has no entries
 bool AuditLog::isEmpty() const{
     return count == 0;
 }
 
-// Print every log entry from head to tail in chronological order
+// This prints every log entry from head to tail in chronological order
 void AuditLog::print(ostream& os) const{
     if(head == nullptr){
-        os << "Audit log is empty.\n"; // Handle empty log case
+        os << "Audit log is empty.\n"; // This handles the empty log case
         return;
     }
-    const Node* curr = head; // Start reading from the oldest entry
+    const Node* curr = head; // We start reading from the oldest entry
     while(curr != nullptr){
         os << "[Event " << curr->data.eventNumber << "] " << curr->data.description << "\n";
-        curr = curr->next; // Advance to the next entry
+        curr = curr->next; // This advances to the next entry
     }
 }

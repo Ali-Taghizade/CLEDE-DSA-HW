@@ -1,65 +1,65 @@
 #include <requeststore.hpp>
 using namespace std;
 
-// Destructor frees all stored request nodes from head to tail
+// The destructor frees all stored request nodes from head to tail
 RequestStore::~RequestStore(){
-    Node* curr = headNode;       // Start from the earliest request
+    Node* curr = headNode;       // We start from the earliest request
     while(curr != nullptr){
-        Node* next = curr->next; // Save next pointer before deleting curr
-        delete curr;             // Free current node
-        curr = next;             // Advance to next node
+        Node* next = curr->next; // We save the next pointer before deleting curr
+        delete curr;             // This frees the current node
+        curr = next;             // We advance to the next node
     }
 }
 
-// Linear scan from headNode to find a request node by ID
+// This performs a linear scan from headNode to find a request node by ID
 RequestStore::Node* RequestStore::findNode(const string& id) const{
     Node* curr = headNode;
     while(curr != nullptr){
-        if(curr->data.id == id) return curr; // Match found
-        curr = curr->next;                   // Move to next request
+        if(curr->data.id == id) return curr; // We return the node when the ID matches
+        curr = curr->next;                   // Otherwise we move to the next request
     }
-    return nullptr; // Not found
+    return nullptr; // We return nullptr if no request matched
 }
 
-// Append a new request at the tail to keep arrival order; reject duplicates
+// This appends a new request at the tail to keep arrival order and rejects duplicates
 bool RequestStore::insert(const Request& req){
-    if(findNode(req.id) != nullptr) return false; // Reject duplicate request ID
-    Node* node = new Node(req);                   // Allocate new node
+    if(findNode(req.id) != nullptr) return false; // This rejects a duplicate request ID
+    Node* node = new Node(req);                   // This allocates a new node on the heap
     if(tailNode == nullptr){
-        headNode = tailNode = node; // Empty store case: new node is both head and tail
+        headNode = tailNode = node; // When the store is empty, the new node is both head and tail
     }
     else{
-        tailNode->next = node; // Link old tail forward to new node
-        node->prev = tailNode; // Link new node backward to old tail
-        tailNode = node;       // Update tailNode to the new node
+        tailNode->next = node; // The old tail points forward to the new node
+        node->prev = tailNode; // The new node points backward to the old tail
+        tailNode = node;       // The tailNode pointer moves to the new node
     }
     count++;
     return true;
 }
 
-// Return a mutable pointer so the dispatcher can change request state in place
+// This returns a mutable pointer so the dispatcher can change request state in place
 Request* RequestStore::find(const string& id){
     Node* node = findNode(id);
     return (node != nullptr) ? &node->data : nullptr;
 }
 
-// Return a read-only pointer to a request by ID
+// This returns a read-only pointer to a request by ID
 const Request* RequestStore::find(const string& id) const{
     const Node* node = findNode(id);
     return (node != nullptr) ? &node->data : nullptr;
 }
 
-// Return total number of requests stored
+// This returns the total number of requests stored
 int RequestStore::size() const{
     return count;
 }
 
-// Return true if no requests have been added
+// This returns true if no requests have been added
 bool RequestStore::isEmpty() const{
     return count == 0;
 }
 
-// Print all requests in arrival order from headNode to tailNode
+// This prints all requests in arrival order from headNode to tailNode
 void RequestStore::printAll(ostream& os) const{
     if(headNode == nullptr){
         os << "No requests.\n";
@@ -77,6 +77,6 @@ void RequestStore::printAll(ostream& os) const{
         os << " | state=" << toString(r.state);
         if(!r.assignedVehicleId.empty()) os << " | vehicle=" << r.assignedVehicleId;
         os << "\n";
-        curr = curr->next; // Move to next request
+        curr = curr->next; // We move to the next request
     }
 }

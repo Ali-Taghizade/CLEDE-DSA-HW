@@ -1,105 +1,105 @@
 #include <vehiclelist.hpp>
 using namespace std;
 
-// Destructor frees every vehicle node from head to tail
+// The destructor frees every vehicle node from head to tail
 VehicleList::~VehicleList(){
-    Node* curr = headNode;       // Start at the first vehicle node
+    Node* curr = headNode;       // We start at the first vehicle node
     while(curr != nullptr){
-        Node* next = curr->next; // Save next pointer before deleting curr
-        delete curr;             // Free current node
-        curr = next;             // Advance to next node
+        Node* next = curr->next; // We save the next pointer before deleting curr
+        delete curr;             // This frees the current node
+        curr = next;             // We advance to the next node
     }
 }
 
-// Linear scan from headNode to find the node matching the given ID
+// This performs a linear scan from headNode to find the node matching the given ID
 VehicleList::Node* VehicleList::findNode(const string& id) const{
     Node* curr = headNode;
     while(curr != nullptr){
-        if(curr->data.id == id) return curr; // Match found
-        curr = curr->next;                   // Move to next vehicle
+        if(curr->data.id == id) return curr; // We return the node as soon as the ID matches
+        curr = curr->next;                   // Otherwise we move to the next vehicle
     }
-    return nullptr; // Not found
+    return nullptr; // We return nullptr if no vehicle matched
 }
 
-// Insert a new vehicle at the tail; return false if ID already exists
+// This inserts a new vehicle at the tail and returns false if the ID already exists
 bool VehicleList::insert(const Vehicle& v){
-    if(findNode(v.id) != nullptr) return false; // Reject duplicate vehicle ID
-    Node* node = new Node(v);                   // Allocate new node
+    if(findNode(v.id) != nullptr) return false; // This rejects a duplicate vehicle ID
+    Node* node = new Node(v);                   // This allocates a new node on the heap
     if(tailNode == nullptr){
-        headNode = tailNode = node; // Empty list case: new node is both head and tail
+        headNode = tailNode = node; // When the list is empty, the new node is both head and tail
     }
     else{
-        tailNode->next = node; // Link old tail forward to new node
-        node->prev = tailNode; // Link new node backward to old tail
-        tailNode = node;       // Move tailNode to the new node
+        tailNode->next = node; // The old tail points forward to the new node
+        node->prev = tailNode; // The new node points backward to the old tail
+        tailNode = node;       // The tailNode pointer moves to the new node
     }
     count++;
     return true;
 }
 
-// Find a vehicle and return a mutable pointer to its data
+// This finds a vehicle and returns a mutable pointer to its data
 Vehicle* VehicleList::find(const string& id){
     Node* node = findNode(id);
-    return (node != nullptr) ? &node->data : nullptr; // Return address of Vehicle or nullptr
+    return (node != nullptr) ? &node->data : nullptr; // This returns the address of Vehicle or nullptr
 }
 
-// Find a vehicle and return a read-only pointer to its data
+// This finds a vehicle and returns a read-only pointer to its data
 const Vehicle* VehicleList::find(const string& id) const{
     const Node* node = findNode(id);
     return (node != nullptr) ? &node->data : nullptr;
 }
 
-// Update vehicle availability state and assigned request ID
+// This updates the vehicle's availability state and assigned request ID
 bool VehicleList::updateStatus(const string& id, VehicleState state, const string& assignedReqId){
     Node* node = findNode(id);
-    if(node == nullptr) return false; // Vehicle does not exist
+    if(node == nullptr) return false; // The vehicle does not exist
     node->data.state = state;
     node->data.assignedRequestId = assignedReqId;
     return true;
 }
 
-// Update the vehicle's current map vertex after completing a request
+// This updates the vehicle's current map vertex after completing a request
 bool VehicleList::updateLocation(const string& id, const string& vertex){
     Node* node = findNode(id);
-    if(node == nullptr) return false; // Vehicle does not exist
+    if(node == nullptr) return false; // The vehicle does not exist
     node->data.currentVertex = vertex;
     return true;
 }
 
-// Unlink and delete a vehicle node by ID
+// This unlinks and deletes a vehicle node by ID
 bool VehicleList::remove(const string& id){
     Node* node = findNode(id);
-    if(node == nullptr) return false; // Vehicle not found
+    if(node == nullptr) return false; // The vehicle was not found
 
-    // Connect previous node to next node, or update headNode if removing the first node
+    // We connect the left neighbor to the right neighbor, or update headNode if removing the first node
     if(node->prev != nullptr) node->prev->next = node->next;
     else headNode = node->next;
 
-    // Connect next node back to previous node, or update tailNode if removing the last node
+    // We connect the right neighbor back to the left neighbor, or update tailNode if removing the last node
     if(node->next != nullptr) node->next->prev = node->prev;
     else tailNode = node->prev;
 
-    delete node; // Free the unlinked node
-    count--;     // Decrease vehicle count
+    delete node; // This frees the unlinked node
+    count--;     // This decreases the vehicle count
     return true;
 }
 
-// Return headNode so the dispatcher can iterate over all vehicles
+// This returns headNode so the dispatcher can iterate over all vehicles
 VehicleList::Node* VehicleList::head() const{
     return headNode;
 }
 
-// Return total number of vehicles
+// This returns the total number of vehicles
 int VehicleList::size() const{
     return count;
 }
 
-// Return true if the vehicle list is empty
+// This returns true if the vehicle list is empty
 bool VehicleList::isEmpty() const{
     return count == 0;
 }
 
-// Print all vehicles with location, capabilities, and current state
+// This prints all vehicles with their location, capabilities, and current state
 void VehicleList::printAll(ostream& os) const{
     if(headNode == nullptr){
         os << "No vehicles.\n";
@@ -117,6 +117,6 @@ void VehicleList::printAll(ostream& os) const{
             os << " | assigned=" << v.assignedRequestId;
         }
         os << "\n";
-        curr = curr->next; // Move to next vehicle
+        curr = curr->next; // We move to the next vehicle
     }
 }

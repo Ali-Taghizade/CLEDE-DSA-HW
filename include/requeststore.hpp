@@ -5,43 +5,43 @@
 #include <string>
 #include <types.hpp>
 
-// Central doubly linked list storing all requests in arrival order
+// This class is a central doubly linked list storing all requests in arrival order
 class RequestStore{
     public:
 
-    // Single list node holding the full request record
+    // Each node holds the full request record
     struct Node{
-        Request data;         // Full request data
-        Node* prev = nullptr; // Pointer to the previous request node
-        Node* next = nullptr; // Pointer to the next request node
+        Request data;         // This stores the full request data
+        Node* prev = nullptr; // This points to the previous request node
+        Node* next = nullptr; // This points to the next request node
 
-        Node(const Request& r) : data(r){} // Construct node with request data
+        Node(const Request& r) : data(r){} // This constructs a node with the request data
     };
 
     private:
 
-    Node* headNode = nullptr; // Points to the earliest submitted request
-    Node* tailNode = nullptr; // Points to the latest submitted request
-    int count = 0;            // Total number of stored requests
+    Node* headNode = nullptr; // This points to the earliest submitted request
+    Node* tailNode = nullptr; // This points to the latest submitted request
+    int count = 0;            // This tracks the total number of stored requests
 
-    Node* findNode(const std::string& id) const; // Internal helper to locate a request node by ID
+    Node* findNode(const std::string& id) const; // This internal helper locates a request node by ID
 
     public:
 
     RequestStore() = default;
-    ~RequestStore(); // Frees all request nodes on destruction
+    ~RequestStore(); // This destructor frees all request nodes on destruction
 
-    // Disable copying to prevent double-free of dynamic nodes
+    // Copying is disabled to prevent double-free of dynamic nodes
     RequestStore(const RequestStore&) = delete;
     RequestStore& operator=(const RequestStore&) = delete;
 
-    bool insert(const Request& req);                  // Append request if ID is unique
-    Request* find(const std::string& id);             // Return mutable pointer to update state
-    const Request* find(const std::string& id) const; // Return read-only pointer
+    bool insert(const Request& req);                  // This appends a request if its ID is unique
+    Request* find(const std::string& id);             // This returns a mutable pointer to update state
+    const Request* find(const std::string& id) const; // This returns a read-only pointer
 
-    int size() const;                      // Return total request count
-    bool isEmpty() const;                  // Return true if no requests exist
-    void printAll(std::ostream& os) const; // Print all requests in arrival order
+    int size() const;                      // This returns the total request count
+    bool isEmpty() const;                  // This returns true if no requests exist
+    void printAll(std::ostream& os) const; // This prints all requests in arrival order
 };
 
 #endif
