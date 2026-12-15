@@ -5,41 +5,38 @@
 #include <string>
 #include <types.hpp>
 
-// Append-only chronological log backed by a doubly linked list
+// Append-only chronological log implemented as a doubly linked list
 class AuditLog{
     public:
 
-    // List node holding one log entry and links to neighbors
+    // Single list node holding one event and links to neighbors
     struct Node{
-        LogEntry data;
-        Node* prev = nullptr;
-        Node* next = nullptr;
+        LogEntry data;        // Event number and message
+        Node* prev = nullptr; // Pointer to the previous log node
+        Node* next = nullptr; // Pointer to the next log node
 
-        Node(const LogEntry& entry) : data(entry){}
+        Node(const LogEntry& entry) : data(entry){} // Construct node with event data
     };
 
     private:
 
-    Node* head = nullptr;
-    Node* tail = nullptr;
-    int count = 0;
+    Node* head = nullptr; // Points to the oldest log entry
+    Node* tail = nullptr; // Points to the newest log entry for O(1) append
+    int count = 0;        // Total number of logged events
 
     public:
 
     AuditLog() = default;
-    // Frees all allocated nodes when the log is destroyed
-    ~AuditLog();
+    ~AuditLog(); // Frees all nodes when AuditLog goes out of scope
 
-    // Prevent copying so two objects never share and double-free the same pointers
+    // Disable copying so two instances never share and double-free the same pointers
     AuditLog(const AuditLog&) = delete;
     AuditLog& operator=(const AuditLog&) = delete;
 
-    // Adds a new event to the tail without modifying earlier entries
-    void append(int eventNumber, const std::string& description);
-    int size() const;
-    bool isEmpty() const;
-    // Prints all entries from head to tail in chronological order
-    void print(std::ostream& os) const;
+    void append(int eventNumber, const std::string& description); // Add new event at tail
+    int size() const;                                             // Return total log count
+    bool isEmpty() const;                                         // Return true if no entries exist
+    void print(std::ostream& os) const;                           // Print all entries from head to tail
 };
 
 #endif

@@ -5,54 +5,47 @@
 #include <string>
 #include <types.hpp>
 
-// Doubly linked list that manages all campus vehicles
+// Doubly linked list managing the campus vehicle roster
 class VehicleList{
     public:
 
-    // List node storing one vehicle and links to adjacent nodes
+    // Single list node holding one vehicle and links to neighbors
     struct Node{
-        Vehicle data;
-        Node* prev = nullptr;
-        Node* next = nullptr;
+        Vehicle data;         // Vehicle record
+        Node* prev = nullptr; // Pointer to the previous vehicle node
+        Node* next = nullptr; // Pointer to the next vehicle node
 
-        Node(const Vehicle& v) : data(v){}
+        Node(const Vehicle& v) : data(v){} // Construct node with vehicle data
     };
 
     private:
 
-    Node* headNode = nullptr;
-    Node* tailNode = nullptr;
-    int count = 0;
+    Node* headNode = nullptr; // Points to the first vehicle in the list
+    Node* tailNode = nullptr; // Points to the last vehicle in the list
+    int count = 0;            // Total number of registered vehicles
 
-    // Internal helper to locate a node by vehicle ID
-    Node* findNode(const std::string& id) const;
+    Node* findNode(const std::string& id) const; // Internal helper to locate a node by vehicle ID
 
     public:
 
     VehicleList() = default;
-    // Cleans up all vehicle nodes on destruction
-    ~VehicleList();
+    ~VehicleList(); // Frees all vehicle nodes on destruction
 
-    // Disallow copying to avoid shallow-copied pointers and double-free bugs
+    // Disable copying to prevent shallow-copied pointers and double-free errors
     VehicleList(const VehicleList&) = delete;
     VehicleList& operator=(const VehicleList&) = delete;
 
-    // Appends a vehicle if its ID is not already present
-    bool insert(const Vehicle& v);
-    // Returns a mutable pointer to the vehicle, or nullptr if not found
-    Vehicle* find(const std::string& id);
-    // Returns a read-only pointer to the vehicle, or nullptr if not found
-    const Vehicle* find(const std::string& id) const;
-    bool updateStatus(const std::string& id, VehicleState state, const std::string& assignedReqId);
-    bool updateLocation(const std::string& id, const std::string& vertex);
-    // Unlinks and deletes a vehicle node by ID
-    bool remove(const std::string& id);
+    bool insert(const Vehicle& v);                                                       // Append vehicle if ID is unique
+    Vehicle* find(const std::string& id);                                                // Return mutable pointer or nullptr
+    const Vehicle* find(const std::string& id) const;                                    // Return read-only pointer or nullptr
+    bool updateStatus(const std::string& id, VehicleState state, const std::string& assignedReqId); // Set state and assigned request
+    bool updateLocation(const std::string& id, const std::string& vertex);               // Update current vertex after trip
+    bool remove(const std::string& id);                                                  // Unlink and delete vehicle by ID
 
-    // Exposes the head node so the dispatcher can scan eligible vehicles
-    Node* head() const;
-    int size() const;
-    bool isEmpty() const;
-    void printAll(std::ostream& os) const;
+    Node* head() const;                 // Expose headNode so dispatcher can scan all vehicles
+    int size() const;                   // Return number of vehicles
+    bool isEmpty() const;               // Return true if list has no vehicles
+    void printAll(std::ostream& os) const; // Print every vehicle in insertion order
 };
 
 #endif
